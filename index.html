@@ -357,7 +357,7 @@
 
     async function loadGLB(item) {
       if (cache.has(item.id)) return cache.get(item.id).clone(true);
-      const gltf = await loader.loadAsync(`${item.file}?v=18`);
+      const gltf = await loader.loadAsync(`${item.file}?v=19`);
       cache.set(item.id, gltf.scene);
       return gltf.scene.clone(true);
     }
