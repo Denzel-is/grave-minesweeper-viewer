@@ -237,6 +237,11 @@
       { id: 'prop_bone_pile', name: 'Груда костей', tag: 'декор', file: './models/prop_bone_pile.glb' },
       { id: 'prop_grass_clump', name: 'Кочка с цветами', tag: 'природа', file: './models/prop_grass_clump.glb' },
       { id: 'prop_dead_branch', name: 'Валежник с грибами', tag: 'природа', file: './models/prop_dead_branch.glb' },
+      { id: 'prop_pumpkin_lantern', name: 'Тыква-фонарь', tag: 'декор', file: './models/prop_pumpkin_lantern.glb' },
+      { id: 'prop_candelabra', name: 'Канделябр (5 свечей)', tag: 'декор', file: './models/prop_candelabra.glb' },
+      { id: 'prop_notice_bell', name: 'Набатный колокол', tag: 'интерактив', file: './models/prop_notice_bell.glb' },
+      { id: 'prop_crypt_pillar', name: 'Разбитая колонна', tag: 'руины', file: './models/prop_crypt_pillar.glb' },
+      { id: 'zombie_lanterner', name: 'Фонарщик Мглы', tag: 'зомби', file: './models/zombie_lanterner.glb' },
     ];
 
     const SHOWCASE_LAYOUT = {
@@ -303,6 +308,11 @@
       prop_bone_pile: [5.5, 0, 11.8],
       prop_grass_clump: [2.5, 0, 11.8],
       prop_dead_branch: [-0.8, 0, 11.8],
+      prop_pumpkin_lantern: [-4.2, 0, 11.8],
+      prop_candelabra: [8.8, 0, 11.8],
+      prop_notice_bell: [-14.2, 0, 9.0],
+      prop_crypt_pillar: [-16.0, 0, -5.0],
+      zombie_lanterner: [16.8, 0, 3.2],
       tile_closed:     [-2.2, 0, 0.6],
       tile_open:       [0.2, 0, 0.6],
       bush_gothic:     [2.8, 0, 0.8],
@@ -419,7 +429,7 @@
 
     async function loadGLB(item) {
       if (cache.has(item.id)) return cache.get(item.id).clone(true);
-      const gltf = await loader.loadAsync(`${item.file}?v=25`);
+      const gltf = await loader.loadAsync(`${item.file}?v=26`);
       cache.set(item.id, gltf.scene);
       return gltf.scene.clone(true);
     }
