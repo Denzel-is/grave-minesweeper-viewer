@@ -196,6 +196,16 @@
       { id: 'prop_plaque', name: 'Памятная табличка', tag: 'улика', file: './models/prop_plaque.glb' },
       { id: 'prop_ledger_altar', name: 'Алтарь Реестра', tag: 'финал', file: './models/prop_ledger_altar.glb' },
       { id: 'prop_signpost', name: 'Указатель зон', tag: 'декор', file: './models/prop_signpost.glb' },
+      { id: 'weapon_blunderbuss', name: 'Гардеробный мушкетон', tag: 'оружие', file: './models/weapon_blunderbuss.glb' },
+      { id: 'weapon_scythe', name: 'Коса погоста', tag: 'оружие', file: './models/weapon_scythe.glb' },
+      { id: 'weapon_censer_torch', name: 'Фонарь-кадило', tag: 'оружие', file: './models/weapon_censer_torch.glb' },
+      { id: 'weapon_mortar', name: 'Пружинная мортира', tag: 'оружие', file: './models/weapon_mortar.glb' },
+      { id: 'prop_powder_barrel', name: 'Пороховая бочка', tag: 'мир', file: './models/prop_powder_barrel.glb' },
+      { id: 'prop_lamp_gothic', name: 'Готический фонарь', tag: 'декор', file: './models/prop_lamp_gothic.glb' },
+      { id: 'prop_gatehouse', name: 'Караульная арка', tag: 'здание', file: './models/prop_gatehouse.glb' },
+      { id: 'prop_forge_furnace', name: 'Горн Брута', tag: 'здание', file: './models/prop_forge_furnace.glb' },
+      { id: 'zombie_clerk', name: 'Клерк-писарь', tag: 'зомби', file: './models/zombie_clerk.glb' },
+      { id: 'zombie_bellringer', name: 'Звонарь (мини-босс)', tag: 'босс', file: './models/zombie_bellringer.glb' },
     ];
 
     const SHOWCASE_LAYOUT = {
@@ -221,6 +231,16 @@
       prop_plaque:     [6.8, 0, 5.6],
       prop_ledger_altar: [4.2, 0, -6.2],
       prop_signpost:   [-3.4, 0, 6.6],
+      weapon_blunderbuss: [-2.6, 1.15, 4.1],
+      weapon_scythe:   [2.9, 0, 4.8],
+      weapon_censer_torch: [4.0, 0, 4.9],
+      weapon_mortar:   [-3.8, 1.10, 4.2],
+      prop_powder_barrel: [-1.8, 0, 6.4],
+      prop_lamp_gothic: [8.4, 0, 4.2],
+      prop_gatehouse:  [0.0, 0, -9.8],
+      prop_forge_furnace: [9.8, 0, -8.2],
+      zombie_clerk:    [-10.4, 0, 3.2],
+      zombie_bellringer: [8.2, 0, 2.2],
       tile_closed:     [-2.2, 0, 0.6],
       tile_open:       [0.2, 0, 0.6],
       bush_gothic:     [2.8, 0, 0.8],
@@ -337,7 +357,7 @@
 
     async function loadGLB(item) {
       if (cache.has(item.id)) return cache.get(item.id).clone(true);
-      const gltf = await loader.loadAsync(`${item.file}?v=16`);
+      const gltf = await loader.loadAsync(`${item.file}?v=17`);
       cache.set(item.id, gltf.scene);
       return gltf.scene.clone(true);
     }
