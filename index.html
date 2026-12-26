@@ -212,6 +212,11 @@
       { id: 'prop_windmill_ruin', name: 'Мельница-руина', tag: 'здание', file: './models/prop_windmill_ruin.glb' },
       { id: 'prop_gallows_lantern', name: 'Фонарный столб-виселица', tag: 'декор', file: './models/prop_gallows_lantern.glb' },
       { id: 'prop_supply_crate', name: 'Ящик сапёра', tag: 'лут', file: './models/prop_supply_crate.glb' },
+      { id: 'prop_bridge_stone', name: 'Каменный мост', tag: 'здание', file: './models/prop_bridge_stone.glb' },
+      { id: 'prop_crypt_statue', name: 'Статуя Реестра', tag: 'декор', file: './models/prop_crypt_statue.glb' },
+      { id: 'prop_campfire_ward', name: 'Костёр сапёра', tag: 'хаб', file: './models/prop_campfire_ward.glb' },
+      { id: 'prop_scarecrow_clerk', name: 'Пугало-мытарь', tag: 'мир', file: './models/prop_scarecrow_clerk.glb' },
+      { id: 'prop_weapon_rack', name: 'Оружейная стойка', tag: 'кузница', file: './models/prop_weapon_rack.glb' },
     ];
 
     const SHOWCASE_LAYOUT = {
@@ -253,6 +258,11 @@
       prop_windmill_ruin: [14.5, 0, -8.5],
       prop_gallows_lantern: [11.5, 0, -2.5],
       prop_supply_crate: [-7.5, 0, 7.8],
+      prop_bridge_stone: [0.0, 0, -14.8],
+      prop_crypt_statue: [-14.0, 0, -10.5],
+      prop_campfire_ward: [6.5, 0, 9.2],
+      prop_scarecrow_clerk: [13.5, 0, -0.5],
+      prop_weapon_rack: [10.5, 0, 8.8],
       tile_closed:     [-2.2, 0, 0.6],
       tile_open:       [0.2, 0, 0.6],
       bush_gothic:     [2.8, 0, 0.8],
@@ -369,7 +379,7 @@
 
     async function loadGLB(item) {
       if (cache.has(item.id)) return cache.get(item.id).clone(true);
-      const gltf = await loader.loadAsync(`${item.file}?v=20`);
+      const gltf = await loader.loadAsync(`${item.file}?v=21`);
       cache.set(item.id, gltf.scene);
       return gltf.scene.clone(true);
     }
