@@ -227,6 +227,11 @@
       { id: 'prop_coffin_mimic', name: 'Проклятый гроб', tag: 'лут', file: './models/prop_coffin_mimic.glb' },
       { id: 'prop_bell_console', name: 'Пульт Набата', tag: 'риск', file: './models/prop_bell_console.glb' },
       { id: 'zombie_alchemist', name: 'Чумной алхимик', tag: 'зомби', file: './models/zombie_alchemist.glb' },
+      { id: 'prop_catapult_ward', name: 'Баллиста-турель', tag: 'защита', file: './models/prop_catapult_ward.glb' },
+      { id: 'prop_hanging_cage', name: 'Висячая клетка', tag: 'декор', file: './models/prop_hanging_cage.glb' },
+      { id: 'prop_lore_lectern', name: 'Пюпитр достижений', tag: 'хаб', file: './models/prop_lore_lectern.glb' },
+      { id: 'prop_treasure_pile', name: 'Гора конфиската', tag: 'лут', file: './models/prop_treasure_pile.glb' },
+      { id: 'zombie_archivist', name: 'Архивариус Реестра', tag: 'босс', file: './models/zombie_archivist.glb' },
     ];
 
     const SHOWCASE_LAYOUT = {
@@ -283,6 +288,11 @@
       prop_coffin_mimic: [-3.8, 0, 8.8],
       prop_bell_console: [4.2, 0, 9.2],
       zombie_alchemist: [12.4, 0, 3.2],
+      prop_catapult_ward: [-5.8, 0, 1.2],
+      prop_hanging_cage: [14.8, 0, -4.5],
+      prop_lore_lectern: [-2.4, 0, 10.6],
+      prop_treasure_pile: [11.2, 0, 11.4],
+      zombie_archivist: [14.8, 0, 3.2],
       tile_closed:     [-2.2, 0, 0.6],
       tile_open:       [0.2, 0, 0.6],
       bush_gothic:     [2.8, 0, 0.8],
@@ -399,7 +409,7 @@
 
     async function loadGLB(item) {
       if (cache.has(item.id)) return cache.get(item.id).clone(true);
-      const gltf = await loader.loadAsync(`${item.file}?v=23`);
+      const gltf = await loader.loadAsync(`${item.file}?v=24`);
       cache.set(item.id, gltf.scene);
       return gltf.scene.clone(true);
     }
