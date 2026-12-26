@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>3D Сапёр — Просмотр моделей</title>
+  <style>
+    :root {
+      --bg: #0f1219;
+      --panel: rgba(18, 22, 31, 0.88);
+      --border: rgba(145, 160, 190, 0.18);
+      --text: #e6eaf2;
+      --muted: #8b96ab;
+      --accent: #e6a94e;
+      --accent-soft: rgba(230, 169, 78, 0.16);
+      --ghost: #4de0b2;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%; height: 100%; overflow: hidden;
+      background: var(--bg); color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    #canvas-wrap { position: fixed; inset: 0; }
+    canvas { display: block; width: 100%; height: 100%; touch-action: none; }
+
+    .sidebar {
+      position: fixed; top: 14px; left: 14px; bottom: 14px; width: 248px;
+      background: var(--panel); border: 1px solid var(--border);
+      border-radius: 14px; backdrop-filter: blur(12px);
+      display: flex; flex-direction: column; overflow: hidden; z-index: 10;
+    }
+    .sidebar-header {
+      padding: 14px 16px 10px; border-bottom: 1px solid var(--border);
+    }
+    .sidebar-header h1 {
+      font-size: 15px; font-weight: 700; letter-spacing: 0.02em;
+      color: var(--accent);
+    }
+    .sidebar-header p {
+      font-size: 11px; color: var(--muted); margin-top: 3px;
+    }
+    .model-list {
+      flex: 1; overflow-y: auto; padding: 8px;
+      display: flex; flex-direction: column; gap: 4px;
+    }
+    .model-btn {
+      width: 100%; text-align: left; background: transparent;
+      border: 1px solid transparent; border-radius: 9px;
+      padding: 8px 10px; color: var(--text); cursor: pointer;
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 13px; transition: 0.15s ease;
+    }
+    .model-btn:hover { background: rgba(255,255,255,0.06); }
+    .model-btn.active {
+      background: var(--accent-soft);
+      border-color: rgba(230, 169, 78, 0.45);
+      color: #fff;
+    }
+    .model-btn .tag {
+      font-size: 10px; color: var(--muted); text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .model-btn.active .tag { color: var(--accent); }
+
+    .controls {
+      padding: 10px 12px 12px; border-top: 1px solid var(--border);
+      display: grid; grid-template-columns: 1fr 1fr; gap: 6px;
+    }
+    .ctrl-btn {
+      background: rgba(255,255,255,0.05); border: 1px solid var(--border);
+      color: var(--text); border-radius: 8px; padding: 7px 6px;
+      font-size: 11.5px; cursor: pointer; transition: 0.15s;
+    }
+    .ctrl-btn:hover { background: rgba(255,255,255,0.11); }
+    .ctrl-btn.on {
+      background: rgba(77, 224, 178, 0.16);
+      border-color: rgba(77, 224, 178, 0.5);
+      color: var(--ghost);
+    }
+
+    .hud {
+      position: fixed; top: 14px; right: 14px;
+      background: var(--panel); border: 1px solid var(--border);
+      border-radius: 12px; padding: 10px 14px; backdrop-filter: blur(12px);
+      font-size: 12px; color: var(--muted); z-index: 10;
+      min-width: 190px;
+    }
+    .hud .title { color: var(--text); font-weight: 600; font-size: 13px; margin-bottom: 4px; }
+    .hud .row { display: flex; justify-content: space-between; gap: 14px; margin-top: 2px; }
+    .hud .val { color: var(--text); font-variant-numeric: tabular-nums; }
+
+    .hint {
+      position: fixed; bottom: 14px; right: 14px;
+      background: var(--panel); border: 1px solid var(--border);
+      border-radius: 10px; padding: 7px 12px; font-size: 11.5px;
+      color: var(--muted); backdrop-filter: blur(10px); z-index: 10;
+    }
+    .loading {
+      position: fixed; inset: 0; display: flex; align-items: center;
+      justify-content: center; pointer-events: none; z-index: 20;
+      color: var(--accent); font-size: 14px; font-weight: 600;
+      opacity: 0; transition: opacity 0.2s;
+    }
+    .loading.show { opacity: 1; }
+
+    @media (max-width: 720px) {
+      .sidebar {
+        top: auto; left: 10px; right: 10px; bottom: 10px; width: auto;
+        max-height: 40vh;
+      }
+      .model-list {
+        flex-direction: row; flex-wrap: nowrap; overflow-x: auto; overflow-y: hidden;
+        padding: 8px;
+      }
+      .model-btn { flex: 0 0 auto; white-space: nowrap; gap: 8px; }
+      .hint { display: none; }
+    }
+  </style>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="canvas-wrap"></div>
+
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <h1>🪦 3D Сапёр — Модели</h1>
+      <p>Blender → GLB • можно крутить и приближать</p>
+    </div>
+    <div class="model-list" id="model-list"></div>
+    <div class="controls">
+      <button class="ctrl-btn on" id="btn-spin">↻ Вращать</button>
+      <button class="ctrl-btn" id="btn-wire">⌗ Сетка</button>
+      <button class="ctrl-btn on" id="btn-grid">▦ Пол</button>
+      <button class="ctrl-btn" id="btn-reset">⌖ Сброс</button>
+    </div>
+  </aside>
+
+  <div class="hud" id="hud">
+    <div class="title" id="hud-name">Загрузка...</div>
+    <div class="row"><span>Мешей</span><span class="val" id="hud-meshes">—</span></div>
+    <div class="row"><span>Треугольников</span><span class="val" id="hud-tris">—</span></div>
+    <div class="row"><span>Файл</span><span class="val" id="hud-file">—</span></div>
+  </div>
+
+  <div class="hint">ЛКМ / палец: вращать • Колесо / щипок: зум • ПКМ: сдвиг</div>
+  <div class="loading" id="loading">Загрузка модели…</div>
+
+  <script type="module">
+    import * as THREE from 'three';
+    import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+    import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+
+    const MODELS = [
+      { id: 'all', name: 'Вся сцена вместе', tag: 'сцена', file: null },
+      { id: 'undertaker', name: 'Гробовщик', tag: 'герой', file: './models/undertaker.glb' },
+      { id: 'mine_skull', name: 'Мина-череп', tag: 'мина', file: './models/mine_skull.glb' },
+      { id: 'marker_cross', name: 'Метка-крест', tag: 'флаг', file: './models/marker_cross.glb' },
+      { id: 'tile_closed', name: 'Закрытая клетка', tag: 'поле', file: './models/tile_closed.glb' },
+      { id: 'tile_open', name: 'Открытая клетка', tag: 'поле', file: './models/tile_open.glb' },
+      { id: 'house_crypt', name: 'Дом смотрителя', tag: 'дом', file: './models/house_crypt.glb' },
+      { id: 'house_mausoleum', name: 'Склеп', tag: 'дом', file: './models/house_mausoleum.glb' },
+      { id: 'house_tower', name: 'Колокольня', tag: 'башня', file: './models/house_tower.glb' },
+      { id: 'tree_pine', name: 'Искривлённая ель', tag: 'дерево', file: './models/tree_pine.glb' },
+      { id: 'tree_oak_dead', name: 'Сухой дуб', tag: 'дерево', file: './models/tree_oak_dead.glb' },
+      { id: 'tree_willow', name: 'Плакучая ива', tag: 'дерево', file: './models/tree_willow.glb' },
+      { id: 'bush_gothic', name: 'Куст и трава', tag: 'флора', file: './models/bush_gothic.glb' },
+      { id: 'rock_cluster', name: 'Камни со мхом', tag: 'декор', file: './models/rock_cluster.glb' },
+      { id: 'fence_iron', name: 'Готический забор', tag: 'декор', file: './models/fence_iron.glb' },
+      { id: 'prop_tombstone', name: 'Надгробие', tag: 'декор', file: './models/prop_tombstone.glb' },
+      { id: 'creature_bat', name: 'Летучая мышь', tag: 'существо', file: './models/creature_bat.glb' },
+      { id: 'creature_firefly', name: 'Светлячок', tag: 'существо', file: './models/creature_firefly.glb' },
+      { id: 'zombie_walker', name: 'Зомби-ходячий', tag: 'зомби', file: './models/zombie_walker.glb' },
+      { id: 'zombie_onearm', name: 'Однорукий громила', tag: 'зомби', file: './models/zombie_onearm.glb' },
+      { id: 'zombie_crawler', name: 'Ползущий зомби', tag: 'зомби', file: './models/zombie_crawler.glb' },
+      { id: 'shotgun_double', name: 'Двуствольный обрез', tag: 'оружие', file: './models/shotgun_double.glb' },
+      { id: 'ammo_shells', name: 'Коробка патронов', tag: 'лут', file: './models/ammo_shells.glb' },
+      { id: 'curse_slime', name: 'Проклятая слизь', tag: 'саботаж', file: './models/curse_slime.glb' },
+      { id: 'weapon_crossbow', name: 'Чумной арбалет', tag: 'оружие', file: './models/weapon_crossbow.glb' },
+      { id: 'weapon_mace', name: 'Кадило-булава', tag: 'оружие', file: './models/weapon_mace.glb' },
+      { id: 'prop_potion', name: 'Алхимический флакон', tag: 'интерьер', file: './models/prop_potion.glb' },
+      { id: 'prop_holy_grenade', name: 'Святая соль-фляга', tag: 'граната', file: './models/prop_holy_grenade.glb' },
+      { id: 'prop_notice_board', name: 'Доска объявлений', tag: 'хаб', file: './models/prop_notice_board.glb' },
+      { id: 'prop_anvil', name: 'Наковальня с молотом', tag: 'кузница', file: './models/prop_anvil.glb' },
+      { id: 'zombie_spitter', name: 'Чумной плевун', tag: 'зомби', file: './models/zombie_spitter.glb' },
+      { id: 'zombie_shield', name: 'Щитоносец-надгробие', tag: 'зомби', file: './models/zombie_shield.glb' },
+      { id: 'npc_villager', name: 'Житель (NPC)', tag: 'npc', file: './models/npc_villager.glb' },
+    ];
+
+    const SHOWCASE_LAYOUT = {
+      undertaker:      [0, 0, 3.2],
+      mine_skull:      [-2.4, 0, 3.4],
+      marker_cross:    [2.2, 0, 3.4],
+      shotgun_double:  [0.9, 1.15, 3.7],
+      ammo_shells:     [-1.2, 0, 3.8],
+      curse_slime:     [-2.2, 0, 0.6],
+      zombie_walker:   [-4.4, 0, 3.2],
+      zombie_onearm:   [4.4, 0, 3.2],
+      zombie_crawler:  [6.4, 0, 3.5],
+      zombie_spitter:  [-6.4, 0, 3.5],
+      zombie_shield:   [-8.4, 0, 3.3],
+      npc_villager:    [2.1, 0, 5.4],
+      weapon_crossbow: [-0.9, 1.15, 3.9],
+      weapon_mace:     [1.6, 1.05, 4.1],
+      prop_potion:     [-2.2, 0, 5.2],
+      prop_holy_grenade: [-1.1, 0, 5.2],
+      prop_notice_board: [-5.8, 0, 6.2],
+      prop_anvil:      [4.6, 0, 6.0],
+      tile_closed:     [-2.2, 0, 0.6],
+      tile_open:       [0.2, 0, 0.6],
+      bush_gothic:     [2.8, 0, 0.8],
+      rock_cluster:    [4.8, 0, 1.2],
+      house_crypt:     [-4.5, 0, -4.2],
+      house_mausoleum: [1.2, 0, -4.6],
+      house_tower:     [-8.8, 0, -6.5],
+      tree_pine:       [5.8, 0, -3.8],
+      tree_oak_dead:   [-8.5, 0, -2.0],
+      tree_willow:     [9.2, 0, -2.5],
+      fence_iron:      [-4.6, 0, 0.6],
+      prop_tombstone:  [7.0, 0, 1.0],
+      creature_bat:    [-1.2, 3.4, 1.2],
+      creature_firefly:[1.6, 2.1, 2.2],
+    };
+
+    const wrap = document.getElementById('canvas-wrap');
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0x0f131c);
+    scene.fog = new THREE.Fog(0x0f131c, 18, 46);
+
+    const camera = new THREE.PerspectiveCamera(42, window.innerWidth / window.innerHeight, 0.1, 120);
+    camera.position.set(0, 6.2, 14.5);
+
+    const renderer = new THREE.WebGLRenderer({ antialias: true });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.15;
+    wrap.appendChild(renderer.domElement);
+
+    const controls = new OrbitControls(camera, renderer.domElement);
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.07;
+    controls.maxPolarAngle = Math.PI * 0.495;
+    controls.autoRotate = true;
+    controls.autoRotateSpeed = 0.9;
+
+    // Gothic twilight lighting
+    const hemi = new THREE.HemisphereLight(0x9fb4e8, 0x202820, 0.95);
+    scene.add(hemi);
+
+    const moon = new THREE.DirectionalLight(0xcddcff, 2.0);
+    moon.position.set(9, 15, 11);
+    moon.castShadow = true;
+    moon.shadow.mapSize.set(2048, 2048);
+    moon.shadow.camera.near = 1;
+    moon.shadow.camera.far = 45;
+    const d = 14;
+    moon.shadow.camera.left = -d;
+    moon.shadow.camera.right = d;
+    moon.shadow.camera.top = d;
+    moon.shadow.camera.bottom = -d;
+    moon.shadow.bias = -0.0005;
+    scene.add(moon);
+
+    const warmFill = new THREE.PointLight(0xffb454, 18, 22, 1.5);
+    warmFill.position.set(-4.5, 3.8, 6.5);
+    scene.add(warmFill);
+
+    const rim = new THREE.DirectionalLight(0x6da8ff, 1.0);
+    rim.position.set(-8, 7, -10);
+    scene.add(rim);
+
+    // Ground & grid
+    const groundGroup = new THREE.Group();
+    const plane = new THREE.Mesh(
+      new THREE.CircleGeometry(28, 48),
+      new THREE.MeshStandardMaterial({ color: 0x181f1e, roughness: 0.96, metalness: 0.0 })
+    );
+    plane.rotation.x = -Math.PI / 2;
+    plane.receiveShadow = true;
+    groundGroup.add(plane);
+
+    const grid = new THREE.GridHelper(32, 32, 0x3b4558, 0x232a36);
+    grid.position.y = 0.005;
+    groundGroup.add(grid);
+    scene.add(groundGroup);
+
+    const loader = new GLTFLoader();
+    const cache = new Map();
+    const rootGroup = new THREE.Group();
+    scene.add(rootGroup);
+
+    let wireframe = false;
+    let activeId = 'all';
+    const loadingEl = document.getElementById('loading');
+
+    function enableShadowsAndWire(obj) {
+      obj.traverse((child) => {
+        if (child.isMesh) {
+          child.castShadow = true;
+          child.receiveShadow = true;
+          const mats = Array.isArray(child.material) ? child.material : [child.material];
+          mats.forEach((m) => { if (m) m.wireframe = wireframe; });
+        }
+      });
+    }
+
+    function countStats(obj) {
+      let meshes = 0, tris = 0;
+      obj.traverse((c) => {
+        if (c.isMesh && c.geometry) {
+          meshes++;
+          const idx = c.geometry.index;
+          if (idx) tris += idx.count / 3;
+          else if (c.geometry.attributes.position) tris += c.geometry.attributes.position.count / 3;
+        }
+      });
+      return { meshes, tris: Math.round(tris) };
+    }
+
+    async function loadGLB(item) {
+      if (cache.has(item.id)) return cache.get(item.id).clone(true);
+      const gltf = await loader.loadAsync(`${item.file}?v=16`);
+      cache.set(item.id, gltf.scene);
+      return gltf.scene.clone(true);
+    }
+
+    function frameObject(obj) {
+      const box = new THREE.Box3().setFromObject(obj);
+      const size = new THREE.Vector3();
+      const center = new THREE.Vector3();
+      box.getSize(size);
+      box.getCenter(center);
+
+      const maxDim = Math.max(size.x, size.y, size.z, 0.5);
+      const fov = camera.fov * (Math.PI / 180);
+      let dist = (maxDim / (2 * Math.tan(fov / 2))) * 1.65;
+      dist = Math.max(dist, 2.2);
+
+      controls.target.copy(center);
+      const dir = new THREE.Vector3(0.32, 0.36, 1.0).normalize();
+      camera.position.copy(center).addScaledVector(dir, dist);
+      controls.update();
+    }
+
+    async function selectModel(id) {
+      activeId = id;
+      document.querySelectorAll('.model-btn').forEach((b) => {
+        b.classList.toggle('active', b.dataset.id === id);
+      });
+
+      while (rootGroup.children.length) rootGroup.remove(rootGroup.children[0]);
+      loadingEl.classList.add('show');
+
+      try {
+        if (id === 'all') {
+          const items = MODELS.filter((m) => m.file);
+          await Promise.all(items.map(async (m) => {
+            const g = await loadGLB(m);
+            const pos = SHOWCASE_LAYOUT[m.id] || [0, 0, 0];
+            g.position.set(pos[0], pos[1], pos[2]);
+            rootGroup.add(g);
+          }));
+          enableShadowsAndWire(rootGroup);
+          frameObject(rootGroup);
+          const s = countStats(rootGroup);
+          document.getElementById('hud-name').textContent = `Вся сцена вместе (${items.length} моделей)`;
+          document.getElementById('hud-meshes').textContent = s.meshes;
+          document.getElementById('hud-tris').textContent = s.tris.toLocaleString('ru-RU');
+          document.getElementById('hud-file').textContent = 'models/*.glb';
+        } else {
+          const item = MODELS.find((m) => m.id === id);
+          const g = await loadGLB(item);
+          rootGroup.add(g);
+          enableShadowsAndWire(rootGroup);
+          frameObject(rootGroup);
+          const s = countStats(rootGroup);
+          document.getElementById('hud-name').textContent = item.name;
+          document.getElementById('hud-meshes').textContent = s.meshes;
+          document.getElementById('hud-tris').textContent = s.tris.toLocaleString('ru-RU');
+          document.getElementById('hud-file').textContent = item.file.split('/').pop();
+        }
+      } catch (e) {
+        console.error(e);
+        document.getElementById('hud-name').textContent = 'Ошибка загрузки';
+      } finally {
+        loadingEl.classList.remove('show');
+      }
+    }
+
+    // Build sidebar buttons
+    const listEl = document.getElementById('model-list');
+    MODELS.forEach((m) => {
+      const btn = document.createElement('button');
+      btn.className = 'model-btn';
+      btn.dataset.id = m.id;
+      btn.innerHTML = `<span>${m.name}</span><span class="tag">${m.tag}</span>`;
+      btn.addEventListener('click', () => selectModel(m.id));
+      listEl.appendChild(btn);
+    });
+
+    // Controls
+    const btnSpin = document.getElementById('btn-spin');
+    btnSpin.addEventListener('click', () => {
+      controls.autoRotate = !controls.autoRotate;
+      btnSpin.classList.toggle('on', controls.autoRotate);
+    });
+
+    const btnWire = document.getElementById('btn-wire');
+    btnWire.addEventListener('click', () => {
+      wireframe = !wireframe;
+      btnWire.classList.toggle('on', wireframe);
+      enableShadowsAndWire(rootGroup);
+    });
+
+    const btnGrid = document.getElementById('btn-grid');
+    btnGrid.addEventListener('click', () => {
+      groundGroup.visible = !groundGroup.visible;
+      btnGrid.classList.toggle('on', groundGroup.visible);
+    });
+
+    document.getElementById('btn-reset').addEventListener('click', () => frameObject(rootGroup));
+
+    window.addEventListener('resize', () => {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+    });
+
+    function animate() {
+      requestAnimationFrame(animate);
+      controls.update();
+      renderer.render(scene, camera);
+    }
+    animate();
+
+    selectModel('all');
+  </script>
+</body>
+</html>
