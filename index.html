@@ -232,6 +232,11 @@
       { id: 'prop_lore_lectern', name: 'Пюпитр достижений', tag: 'хаб', file: './models/prop_lore_lectern.glb' },
       { id: 'prop_treasure_pile', name: 'Гора конфиската', tag: 'лут', file: './models/prop_treasure_pile.glb' },
       { id: 'zombie_archivist', name: 'Архивариус Реестра', tag: 'босс', file: './models/zombie_archivist.glb' },
+      { id: 'prop_iron_brazier', name: 'Готическая жаровня', tag: 'декор', file: './models/prop_iron_brazier.glb' },
+      { id: 'prop_statue_gargoyle', name: 'Статуя горгульи', tag: 'декор', file: './models/prop_statue_gargoyle.glb' },
+      { id: 'prop_bone_pile', name: 'Груда костей', tag: 'декор', file: './models/prop_bone_pile.glb' },
+      { id: 'prop_grass_clump', name: 'Кочка с цветами', tag: 'природа', file: './models/prop_grass_clump.glb' },
+      { id: 'prop_dead_branch', name: 'Валежник с грибами', tag: 'природа', file: './models/prop_dead_branch.glb' },
     ];
 
     const SHOWCASE_LAYOUT = {
@@ -293,6 +298,11 @@
       prop_lore_lectern: [-2.4, 0, 10.6],
       prop_treasure_pile: [11.2, 0, 11.4],
       zombie_archivist: [14.8, 0, 3.2],
+      prop_iron_brazier: [12.0, 0, -6.5],
+      prop_statue_gargoyle: [-12.0, 0, -6.5],
+      prop_bone_pile: [5.5, 0, 11.8],
+      prop_grass_clump: [2.5, 0, 11.8],
+      prop_dead_branch: [-0.8, 0, 11.8],
       tile_closed:     [-2.2, 0, 0.6],
       tile_open:       [0.2, 0, 0.6],
       bush_gothic:     [2.8, 0, 0.8],
@@ -409,7 +419,7 @@
 
     async function loadGLB(item) {
       if (cache.has(item.id)) return cache.get(item.id).clone(true);
-      const gltf = await loader.loadAsync(`${item.file}?v=24`);
+      const gltf = await loader.loadAsync(`${item.file}?v=25`);
       cache.set(item.id, gltf.scene);
       return gltf.scene.clone(true);
     }
