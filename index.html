@@ -222,6 +222,11 @@
       { id: 'prop_grave_obelisk', name: 'Обелиск должников', tag: 'декор', file: './models/prop_grave_obelisk.glb' },
       { id: 'prop_teleporter_stone', name: 'Путевой камень', tag: 'мир', file: './models/prop_teleporter_stone.glb' },
       { id: 'zombie_bomber', name: 'Зомби-Сапёр', tag: 'зомби', file: './models/zombie_bomber.glb' },
+      { id: 'prop_alchemy_stand', name: 'Алхимический верстак', tag: 'крафт', file: './models/prop_alchemy_stand.glb' },
+      { id: 'prop_ruined_chapel', name: 'Разрушенная часовня', tag: 'здание', file: './models/prop_ruined_chapel.glb' },
+      { id: 'prop_coffin_mimic', name: 'Проклятый гроб', tag: 'лут', file: './models/prop_coffin_mimic.glb' },
+      { id: 'prop_bell_console', name: 'Пульт Набата', tag: 'риск', file: './models/prop_bell_console.glb' },
+      { id: 'zombie_alchemist', name: 'Чумной алхимик', tag: 'зомби', file: './models/zombie_alchemist.glb' },
     ];
 
     const SHOWCASE_LAYOUT = {
@@ -273,6 +278,11 @@
       prop_grave_obelisk: [-12.0, 0, 1.8],
       prop_teleporter_stone: [12.5, 0, 2.0],
       zombie_bomber: [10.4, 0, 3.2],
+      prop_alchemy_stand: [6.8, 0, 9.6],
+      prop_ruined_chapel: [-13.5, 0, -9.2],
+      prop_coffin_mimic: [-3.8, 0, 8.8],
+      prop_bell_console: [4.2, 0, 9.2],
+      zombie_alchemist: [12.4, 0, 3.2],
       tile_closed:     [-2.2, 0, 0.6],
       tile_open:       [0.2, 0, 0.6],
       bush_gothic:     [2.8, 0, 0.8],
@@ -389,7 +399,7 @@
 
     async function loadGLB(item) {
       if (cache.has(item.id)) return cache.get(item.id).clone(true);
-      const gltf = await loader.loadAsync(`${item.file}?v=22`);
+      const gltf = await loader.loadAsync(`${item.file}?v=23`);
       cache.set(item.id, gltf.scene);
       return gltf.scene.clone(true);
     }
