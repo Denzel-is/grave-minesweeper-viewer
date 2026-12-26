@@ -206,6 +206,12 @@
       { id: 'prop_forge_furnace', name: 'Горн Брута', tag: 'здание', file: './models/prop_forge_furnace.glb' },
       { id: 'zombie_clerk', name: 'Клерк-писарь', tag: 'зомби', file: './models/zombie_clerk.glb' },
       { id: 'zombie_bellringer', name: 'Звонарь (мини-босс)', tag: 'босс', file: './models/zombie_bellringer.glb' },
+      { id: 'prop_well_gothic', name: 'Готический колодец', tag: 'хаб', file: './models/prop_well_gothic.glb' },
+      { id: 'prop_cart_coffin', name: 'Катафалк-телега', tag: 'мир', file: './models/prop_cart_coffin.glb' },
+      { id: 'prop_stone_arch', name: 'Каменная арка зон', tag: 'здание', file: './models/prop_stone_arch.glb' },
+      { id: 'prop_windmill_ruin', name: 'Мельница-руина', tag: 'здание', file: './models/prop_windmill_ruin.glb' },
+      { id: 'prop_gallows_lantern', name: 'Фонарный столб-виселица', tag: 'декор', file: './models/prop_gallows_lantern.glb' },
+      { id: 'prop_supply_crate', name: 'Ящик сапёра', tag: 'лут', file: './models/prop_supply_crate.glb' },
     ];
 
     const SHOWCASE_LAYOUT = {
@@ -241,6 +247,12 @@
       prop_forge_furnace: [9.8, 0, -8.2],
       zombie_clerk:    [-10.4, 0, 3.2],
       zombie_bellringer: [8.2, 0, 2.2],
+      prop_well_gothic: [-11.5, 0, -4.5],
+      prop_cart_coffin: [12.5, 0, 5.2],
+      prop_stone_arch: [-12.0, 0, 7.8],
+      prop_windmill_ruin: [14.5, 0, -8.5],
+      prop_gallows_lantern: [11.5, 0, -2.5],
+      prop_supply_crate: [-7.5, 0, 7.8],
       tile_closed:     [-2.2, 0, 0.6],
       tile_open:       [0.2, 0, 0.6],
       bush_gothic:     [2.8, 0, 0.8],
@@ -357,7 +369,7 @@
 
     async function loadGLB(item) {
       if (cache.has(item.id)) return cache.get(item.id).clone(true);
-      const gltf = await loader.loadAsync(`${item.file}?v=19`);
+      const gltf = await loader.loadAsync(`${item.file}?v=20`);
       cache.set(item.id, gltf.scene);
       return gltf.scene.clone(true);
     }
