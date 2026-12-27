@@ -262,6 +262,11 @@
       { id: 'prop_wishing_shrine', name: 'Алтарь Судьбы', tag: 'интерактив', file: './models/prop_wishing_shrine.glb' },
       { id: 'prop_grave_lantern_arch', name: 'Фонарная арка', tag: 'архитектура', file: './models/prop_grave_lantern_arch.glb' },
       { id: 'zombie_executioner', name: 'Палач Декана', tag: 'босс', file: './models/zombie_executioner.glb' },
+      { id: 'prop_war_banner', name: 'Боевое знамя', tag: 'декор', file: './models/prop_war_banner.glb' },
+      { id: 'prop_bone_arch', name: 'Костяная арка', tag: 'здание', file: './models/prop_bone_arch.glb' },
+      { id: 'prop_alchemist_cauldron', name: 'Котёл алхимика', tag: 'хаб', file: './models/prop_alchemist_cauldron.glb' },
+      { id: 'prop_tomb_cross_ornate', name: 'Кельтский крест', tag: 'декор', file: './models/prop_tomb_cross_ornate.glb' },
+      { id: 'zombie_warden', name: 'Железный Надзиратель', tag: 'зомби', file: './models/zombie_warden.glb' },
     ];
 
     const SHOWCASE_LAYOUT = {
@@ -353,6 +358,11 @@
       prop_wishing_shrine: [16.0, 0, 20.5],
       prop_grave_lantern_arch: [0.0, 0, 23.0],
       zombie_executioner: [25.6, 0, 3.2],
+      prop_war_banner: [-14.0, 0, 17.0],
+      prop_bone_arch: [-10.0, 0, 19.5],
+      prop_alchemist_cauldron: [10.0, 0, 17.5],
+      prop_tomb_cross_ornate: [14.0, 0, 17.5],
+      zombie_warden: [27.8, 0, 3.2],
       tile_closed:     [-2.2, 0, 0.6],
       tile_open:       [0.2, 0, 0.6],
       bush_gothic:     [2.8, 0, 0.8],
@@ -469,7 +479,7 @@
 
     async function loadGLB(item) {
       if (cache.has(item.id)) return cache.get(item.id).clone(true);
-      const gltf = await loader.loadAsync(`${item.file}?v=31`);
+      const gltf = await loader.loadAsync(`${item.file}?v=32`);
       cache.set(item.id, gltf.scene);
       return gltf.scene.clone(true);
     }
