@@ -242,6 +242,11 @@
       { id: 'prop_notice_bell', name: 'Набатный колокол', tag: 'интерактив', file: './models/prop_notice_bell.glb' },
       { id: 'prop_crypt_pillar', name: 'Разбитая колонна', tag: 'руины', file: './models/prop_crypt_pillar.glb' },
       { id: 'zombie_lanterner', name: 'Фонарщик Мглы', tag: 'зомби', file: './models/zombie_lanterner.glb' },
+      { id: 'prop_market_stall', name: 'Лавка зелий', tag: 'хаб', file: './models/prop_market_stall.glb' },
+      { id: 'prop_sun_dial', name: 'Лунные часы', tag: 'декор', file: './models/prop_sun_dial.glb' },
+      { id: 'prop_raven_perch', name: 'Ворон на жерди', tag: 'фауна', file: './models/prop_raven_perch.glb' },
+      { id: 'prop_grave_urn', name: 'Мраморная урна', tag: 'декор', file: './models/prop_grave_urn.glb' },
+      { id: 'zombie_butcher', name: 'Мясник Погоста', tag: 'зомби', file: './models/zombie_butcher.glb' },
     ];
 
     const SHOWCASE_LAYOUT = {
@@ -313,6 +318,11 @@
       prop_notice_bell: [-14.2, 0, 9.0],
       prop_crypt_pillar: [-16.0, 0, -5.0],
       zombie_lanterner: [16.8, 0, 3.2],
+      prop_market_stall: [14.0, 0, 12.2],
+      prop_sun_dial: [-6.8, 0, 14.0],
+      prop_raven_perch: [6.8, 0, 14.0],
+      prop_grave_urn: [11.2, 0, 13.8],
+      zombie_butcher: [18.8, 0, 3.2],
       tile_closed:     [-2.2, 0, 0.6],
       tile_open:       [0.2, 0, 0.6],
       bush_gothic:     [2.8, 0, 0.8],
@@ -429,7 +439,7 @@
 
     async function loadGLB(item) {
       if (cache.has(item.id)) return cache.get(item.id).clone(true);
-      const gltf = await loader.loadAsync(`${item.file}?v=26`);
+      const gltf = await loader.loadAsync(`${item.file}?v=27`);
       cache.set(item.id, gltf.scene);
       return gltf.scene.clone(true);
     }
