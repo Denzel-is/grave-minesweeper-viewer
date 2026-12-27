@@ -252,6 +252,11 @@
       { id: 'prop_runic_arch', name: 'Руническая арка', tag: 'руины', file: './models/prop_runic_arch.glb' },
       { id: 'prop_plague_cart', name: 'Чумная повозка', tag: 'декор', file: './models/prop_plague_cart.glb' },
       { id: 'zombie_inquisitor', name: 'Инквизитор Погоста', tag: 'зомби', file: './models/zombie_inquisitor.glb' },
+      { id: 'prop_totem_ward', name: 'Тотем замедления', tag: 'защита', file: './models/prop_totem_ward.glb' },
+      { id: 'prop_mine_sign', name: 'Знак «Мины»', tag: 'декор', file: './models/prop_mine_sign.glb' },
+      { id: 'prop_stone_bench', name: 'Каменная скамья', tag: 'декор', file: './models/prop_stone_bench.glb' },
+      { id: 'prop_ruined_wall', name: 'Руинная ограда', tag: 'руины', file: './models/prop_ruined_wall.glb' },
+      { id: 'zombie_necromancer', name: 'Некромант-Нотариус', tag: 'элита', file: './models/zombie_necromancer.glb' },
     ];
 
     const SHOWCASE_LAYOUT = {
@@ -333,6 +338,11 @@
       prop_runic_arch: [0.0, 0, 18.0],
       prop_plague_cart: [-11.0, 0, 15.0],
       zombie_inquisitor: [21.0, 0, 3.2],
+      prop_totem_ward: [-16.0, 0, 18.0],
+      prop_mine_sign: [-7.5, 0, 17.5],
+      prop_stone_bench: [4.2, 0, 17.8],
+      prop_ruined_wall: [10.0, 0, 18.2],
+      zombie_necromancer: [23.2, 0, 3.2],
       tile_closed:     [-2.2, 0, 0.6],
       tile_open:       [0.2, 0, 0.6],
       bush_gothic:     [2.8, 0, 0.8],
@@ -449,7 +459,7 @@
 
     async function loadGLB(item) {
       if (cache.has(item.id)) return cache.get(item.id).clone(true);
-      const gltf = await loader.loadAsync(`${item.file}?v=28`);
+      const gltf = await loader.loadAsync(`${item.file}?v=29`);
       cache.set(item.id, gltf.scene);
       return gltf.scene.clone(true);
     }
