@@ -257,6 +257,11 @@
       { id: 'prop_stone_bench', name: 'Каменная скамья', tag: 'декор', file: './models/prop_stone_bench.glb' },
       { id: 'prop_ruined_wall', name: 'Руинная ограда', tag: 'руины', file: './models/prop_ruined_wall.glb' },
       { id: 'zombie_necromancer', name: 'Некромант-Нотариус', tag: 'элита', file: './models/zombie_necromancer.glb' },
+      { id: 'prop_statue_angel', name: 'Статуя ангела', tag: 'декор', file: './models/prop_statue_angel.glb' },
+      { id: 'prop_cursed_tree', name: 'Проклятое древо', tag: 'природа', file: './models/prop_cursed_tree.glb' },
+      { id: 'prop_wishing_shrine', name: 'Алтарь Судьбы', tag: 'интерактив', file: './models/prop_wishing_shrine.glb' },
+      { id: 'prop_grave_lantern_arch', name: 'Фонарная арка', tag: 'архитектура', file: './models/prop_grave_lantern_arch.glb' },
+      { id: 'zombie_executioner', name: 'Палач Декана', tag: 'босс', file: './models/zombie_executioner.glb' },
     ];
 
     const SHOWCASE_LAYOUT = {
@@ -343,6 +348,11 @@
       prop_stone_bench: [4.2, 0, 17.8],
       prop_ruined_wall: [10.0, 0, 18.2],
       zombie_necromancer: [23.2, 0, 3.2],
+      prop_statue_angel: [-14.0, 0, 22.0],
+      prop_cursed_tree: [-19.5, 0, 21.0],
+      prop_wishing_shrine: [16.0, 0, 20.5],
+      prop_grave_lantern_arch: [0.0, 0, 23.0],
+      zombie_executioner: [25.6, 0, 3.2],
       tile_closed:     [-2.2, 0, 0.6],
       tile_open:       [0.2, 0, 0.6],
       bush_gothic:     [2.8, 0, 0.8],
@@ -459,7 +469,7 @@
 
     async function loadGLB(item) {
       if (cache.has(item.id)) return cache.get(item.id).clone(true);
-      const gltf = await loader.loadAsync(`${item.file}?v=29`);
+      const gltf = await loader.loadAsync(`${item.file}?v=31`);
       cache.set(item.id, gltf.scene);
       return gltf.scene.clone(true);
     }
