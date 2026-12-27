@@ -247,6 +247,11 @@
       { id: 'prop_raven_perch', name: 'Ворон на жерди', tag: 'фауна', file: './models/prop_raven_perch.glb' },
       { id: 'prop_grave_urn', name: 'Мраморная урна', tag: 'декор', file: './models/prop_grave_urn.glb' },
       { id: 'zombie_butcher', name: 'Мясник Погоста', tag: 'зомби', file: './models/zombie_butcher.glb' },
+      { id: 'prop_stone_fountain', name: 'Фонтан очищения', tag: 'интерактив', file: './models/prop_stone_fountain.glb' },
+      { id: 'prop_iron_gazebo', name: 'Кованая беседка', tag: 'архитектура', file: './models/prop_iron_gazebo.glb' },
+      { id: 'prop_runic_arch', name: 'Руническая арка', tag: 'руины', file: './models/prop_runic_arch.glb' },
+      { id: 'prop_plague_cart', name: 'Чумная повозка', tag: 'декор', file: './models/prop_plague_cart.glb' },
+      { id: 'zombie_inquisitor', name: 'Инквизитор Погоста', tag: 'зомби', file: './models/zombie_inquisitor.glb' },
     ];
 
     const SHOWCASE_LAYOUT = {
@@ -323,6 +328,11 @@
       prop_raven_perch: [6.8, 0, 14.0],
       prop_grave_urn: [11.2, 0, 13.8],
       zombie_butcher: [18.8, 0, 3.2],
+      prop_stone_fountain: [16.5, 0, 15.0],
+      prop_iron_gazebo: [-18.5, 0, 14.5],
+      prop_runic_arch: [0.0, 0, 18.0],
+      prop_plague_cart: [-11.0, 0, 15.0],
+      zombie_inquisitor: [21.0, 0, 3.2],
       tile_closed:     [-2.2, 0, 0.6],
       tile_open:       [0.2, 0, 0.6],
       bush_gothic:     [2.8, 0, 0.8],
@@ -439,7 +449,7 @@
 
     async function loadGLB(item) {
       if (cache.has(item.id)) return cache.get(item.id).clone(true);
-      const gltf = await loader.loadAsync(`${item.file}?v=27`);
+      const gltf = await loader.loadAsync(`${item.file}?v=28`);
       cache.set(item.id, gltf.scene);
       return gltf.scene.clone(true);
     }
